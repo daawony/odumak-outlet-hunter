@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>콘센트 헌터: 신촌 배터리 7%</title>
+    <meta
+      name="description"
+      content="신촌에서 배터리 7%로 콘센트를 찾는 짧은 싱글 플레이 웹 게임"
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="game-header" aria-labelledby="game-title">
+        <div>
+          <p class="eyebrow">신촌 작업 생존 게임</p>
+          <h1 id="game-title">콘센트 헌터</h1>
+        </div>
+        <a class="odumak-link" href="https://survival.odumak.kr" target="_blank" rel="noreferrer">
+          오두막
+        </a>
+      </section>
+
+      <section class="hud" aria-label="현재 상태">
+        <div class="meter">
+          <span>배터리</span>
+          <strong id="batteryText">7%</strong>
+          <div class="bar"><i id="batteryBar"></i></div>
+        </div>
+        <div class="meter">
+          <span>마감</span>
+          <strong id="timeText">45분</strong>
+          <div class="bar"><i id="timeBar"></i></div>
+        </div>
+        <div class="meter">
+          <span>집중</span>
+          <strong id="focusText">70</strong>
+          <div class="bar"><i id="focusBar"></i></div>
+        </div>
+        <div class="score-box">
+          <span>점수</span>
+          <strong id="scoreText">0</strong>
+        </div>
+      </section>
+
+      <section class="play-area">
+        <div class="board-wrap">
+          <div class="mission-row">
+            <div>
+              <p class="mission-kicker">배터리 7%, 제출 45분 전</p>
+              <h2>신촌에서 작업 가능한 자리를 찾아라</h2>
+            </div>
+            <button id="restartButton" class="icon-button" type="button" aria-label="새 게임">↻</button>
+          </div>
+
+          <div id="board" class="board" aria-label="신촌 좌석 지도"></div>
+        </div>
+
+        <aside class="side-panel" aria-label="플레이 기록">
+          <div class="status-card">
+            <span class="status-label">현재 위치</span>
+            <strong id="routeText">신촌역 3번 출구</strong>
+          </div>
+          <div class="log-box">
+            <h2>최근 상황</h2>
+            <ol id="eventLog"></ol>
+          </div>
+          <div class="promo-note">
+            <strong>오두막 찬스</strong>
+            <p>오두막 집중석을 찾으면 콘센트, 좌석, 와이파이를 한 번에 확보합니다.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <div id="eventOverlay" class="event-overlay" hidden>
+      <section class="event-modal" role="dialog" aria-modal="true" aria-labelledby="eventTitle">
+        <p id="eventRoute" class="result-kicker">신촌</p>
+        <h2 id="eventTitle">상황 발생</h2>
+        <p id="eventMessage" class="event-message"></p>
+        <div id="eventDelta" class="event-delta" aria-label="상태 변화"></div>
+        <button id="eventContinueButton" type="button">계속 찾기</button>
+      </section>
+    </div>
+
+    <div id="resultOverlay" class="result-overlay" hidden>
+      <section class="result-modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+        <p id="resultKicker" class="result-kicker">결과</p>
+        <h2 id="resultTitle">콘센트 확보</h2>
+        <p id="resultSummary" class="result-summary"></p>
+        <div class="result-stats" aria-label="최종 기록">
+          <span><b id="finalScore">0</b>점</span>
+          <span><b id="finalBattery">0</b>%</span>
+          <span><b id="finalMoves">0</b>번 탐색</span>
+        </div>
+        <div class="odumak-card">
+          <span>신촌에서 자리와 콘센트 운에 맡기기 싫다면</span>
+          <strong>오두막에서 작업하세요.</strong>
+          <a href="https://survival.odumak.kr" target="_blank" rel="noreferrer">오두막 보기</a>
+        </div>
+        <div class="result-actions">
+          <button id="copyButton" type="button">결과 복사</button>
+          <button id="playAgainButton" type="button">다시 하기</button>
+        </div>
+        <p id="copyStatus" class="copy-status" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
